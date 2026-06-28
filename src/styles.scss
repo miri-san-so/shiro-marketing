@@ -1,1 +1,519 @@
-/* You can add global styles to this file, and also import other style files */
+/* =========================================================================
+   Shiro Marketing — global styles & design tokens
+   Tokens and the full landing-page styles live here (namespaced under
+   `.shiro-landing`). Keeping them in the global stylesheet exempts them from
+   Angular's per-component style budget and matches the project's conventions.
+   ========================================================================= */
+
+:root {
+  /* Brand colours (sourced from the Figma design) */
+  --shiro-ink: #032506;          /* primary near-black green text   */
+  --shiro-ink-button: #022506;   /* dark pill button background     */
+  --shiro-green: #36a53c;        /* check badge / accent green      */
+  --shiro-green-icon: #248d2a;   /* feature icon stroke green       */
+  --shiro-logo-pill: #f0f0f0;    /* brand pill background           */
+  --shiro-logo-border: #94db98;  /* brand mark border               */
+  --shiro-muted: rgba(3, 37, 6, 0.55);
+
+  /* Signature green gradient (212° banded, light → dark) */
+  --shiro-gradient: linear-gradient(
+    212.32deg,
+    #7eff86 0%, #7eff86 12.5%,
+    #6ce874 12.5%, #6ce874 25%,
+    #5ad162 25%, #5ad162 37.5%,
+    #48ba4f 37.5%, #48ba4f 50%,
+    #36a43d 50%, #36a43d 62.5%,
+    #248d2b 62.5%, #248d2b 75%,
+    #127619 75%, #127619 87.5%,
+    #005f06 87.5%, #005f06 100%
+  );
+
+  /* Typography */
+  --font-serif: 'Times New Roman', Times, serif;
+  --font-display: 'Playfair Display', 'Times New Roman', Times, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  /* Block the elastic rubber-band bounce so an aggressive scroll can never
+     expose the gradient frame behind the white panel. */
+  overscroll-behavior: none;
+}
+
+body {
+  background: #fff;
+  color: var(--shiro-ink);
+  font-family: var(--font-sans);
+  /* The inner white panel (.shiro-scroll) is the scroll container, so the
+     document body itself never scrolls — that is what keeps the gradient
+     frame static while the content moves. */
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================================================
+   Landing page
+   ========================================================================= */
+.shiro-landing {
+  --page-pad: clamp(16px, 5vw, 80px);
+  --frame: 10px;
+  --stage-h: calc(100dvh - 2 * var(--frame));
+
+  .btn {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-serif);
+    line-height: 1;
+    letter-spacing: -0.06em;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+  }
+
+  .btn--primary {
+    background: var(--shiro-ink-button);
+    color: #fff;
+    border-radius: 999px;
+    padding: clamp(0.7rem, 1vw, 1rem) clamp(1.15rem, 1.6vw, 1.6rem);
+    font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+    box-shadow: 0 10px 24px rgba(2, 37, 6, 0.18);
+  }
+
+  .btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px rgba(2, 37, 6, 0.26);
+  }
+
+  .btn--primary:active {
+    transform: translateY(0);
+  }
+
+  .btn--lg {
+    padding: clamp(0.9rem, 1.3vw, 1.15rem) clamp(1.6rem, 2.4vw, 2.4rem);
+    font-size: clamp(1.15rem, 2vw, 1.6rem);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--shiro-green);
+    outline-offset: 3px;
+  }
+}
+
+/* ---- Fixed gradient frame + scrolling white interior ------------------ */
+.shiro-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--shiro-gradient);
+  padding: var(--frame);            /* the visible gradient border thickness */
+}
+
+.shiro-scroll {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  border-radius: clamp(22px, 2.4vw, 38px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: none;      /* no rubber-band bounce past the content */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  /* Hide the scrollbar while keeping the panel scrollable. */
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* legacy Edge / IE */
+}
+
+.shiro-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;                  /* Chrome / Safari / WebKit */
+}
+
+/* ---- Hero ------------------------------------------------------------- */
+.hero {
+  min-height: var(--stage-h);
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(8px, 1vw, 16px);
+  background: var(--shiro-logo-pill);
+  padding: clamp(8px, 1vw, 14px) clamp(12px, 1.4vw, 20px);
+  border-radius: 18px;
+  text-decoration: none;
+}
+
+.brand__mark {
+  width: clamp(28px, 3vw, 34px);
+  height: clamp(28px, 3vw, 34px);
+  border-radius: 8px;
+  border: 1px solid var(--shiro-logo-border);
+  background: var(--shiro-gradient);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.brand__mark img {
+  width: 132%;
+  height: auto;
+  transform: translateY(8%);
+}
+
+.brand__name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.2vw, 2.125rem);
+  letter-spacing: -0.07em;
+  color: var(--shiro-ink);
+}
+
+.hero__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(14px, 1.8vw, 20px);
+  padding: clamp(24px, 6vw, 64px) 0 calc(clamp(24px, 6vw, 64px) + 32px);
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--shiro-ink);
+  font-size: clamp(2.5rem, 8.2vw, 6.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  max-width: 16ch;
+}
+
+.hero__subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 2.2vw, 1.5rem);
+  letter-spacing: -0.03em;
+  color: var(--shiro-ink);
+  opacity: 0.8;
+  max-width: 36ch;
+}
+
+.checks {
+  list-style: none;
+  margin: clamp(24px, 6vw, 72px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 32px);
+}
+
+.checks__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.checks__badge {
+  width: clamp(22px, 2.4vw, 26px);
+  height: clamp(22px, 2.4vw, 26px);
+  border-radius: 999px;
+  background: var(--shiro-green);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.checks__badge svg {
+  width: 62%;
+  height: 62%;
+}
+
+.checks__label {
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+  letter-spacing: -0.03em;
+  color: var(--shiro-ink);
+  opacity: 0.78;
+  white-space: nowrap;
+}
+
+/* ---- Showcase: pinned phone + scroll-driven captions ------------------ */
+.showcase {
+  position: relative;
+  height: calc(var(--steps, 3) * var(--stage-h));
+}
+
+.showcase__sticky {
+  position: sticky;
+  top: 0;
+  height: var(--stage-h);
+  overflow: hidden;
+}
+
+.showcase__panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  align-content: center;
+  gap: clamp(24px, 4vw, 72px);
+  padding: 0 var(--page-pad);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.showcase__panel.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.showcase__media {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: center;
+}
+
+.showcase__phone {
+  width: clamp(240px, 27vw, 360px);
+  height: auto;
+  display: block;
+}
+
+.showcase__caption {
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: center;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.showcase__panel--right .showcase__caption {
+  grid-column: 3;
+}
+
+.showcase__panel.is-active .showcase__caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.showcase__icon {
+  width: 44px;
+  height: 44px;
+}
+
+.showcase__icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.showcase__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.9rem, 3vw, 2.75rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--shiro-ink);
+}
+
+.showcase__desc {
+  margin: 0;
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+  color: var(--shiro-ink);
+  opacity: 0.8;
+}
+
+/* Invisible scroll markers — one per step — drive the active panel. */
+.showcase__markers {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.showcase__marker {
+  flex: 1 1 0;
+}
+
+/* ---- Closing CTA ------------------------------------------------------ */
+.cta {
+  /* Tall footer: grows toward 90vh but never taller than 900px. */
+  min-height: min(90vh, 900px);
+  padding: clamp(28px, 4vw, 56px) var(--page-pad);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(28px, 4vw, 48px);
+  scroll-margin-top: 40px;
+}
+
+.cta__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 6.4vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+  color: var(--shiro-ink);
+  /* Wide enough to break into two lines ("Ready for the Modern" / "SMS Experience?"). */
+  max-width: 11em;
+}
+
+.cta__privacy {
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  color: var(--shiro-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cta__privacy:hover {
+  color: var(--shiro-ink);
+}
+
+/* ---- Sticky frog mascot ----------------------------------------------- */
+.frog-fab {
+  position: fixed;
+  right: -240px;
+  bottom: -240px;
+  z-index: 50;
+  line-height: 0;
+  pointer-events: none;                     /* decorative mascot — not clickable */
+}
+
+.frog-fab__img {
+  width: clamp(360px, 52vw, 820px);
+  height: auto;
+  display: block;
+  animation: frog-float 4.5s ease-in-out infinite;
+}
+
+@keyframes frog-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+/* ---- Responsive: stack the showcase on small screens ------------------ */
+@media (max-width: 860px) {
+  .showcase {
+    height: auto;
+  }
+
+  .showcase__sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(56px, 12vw, 90px);
+    padding: clamp(40px, 10vw, 80px) var(--page-pad);
+  }
+
+  .showcase__panel {
+    position: static;
+    inset: auto;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: clamp(20px, 5vw, 32px);
+    padding: 0;
+    opacity: 1;
+    pointer-events: auto;
+    transition: none;
+  }
+
+  .showcase__media,
+  .showcase__panel--right .showcase__caption,
+  .showcase__caption {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .showcase__caption {
+    align-items: center;
+    text-align: center;
+    max-width: 420px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .showcase__icon {
+    align-self: center;
+  }
+
+  .showcase__phone {
+    width: clamp(220px, 64vw, 300px);
+  }
+
+  .showcase__markers {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .frog-fab {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiro-scroll {
+    scroll-behavior: auto;
+  }
+
+  .showcase__panel,
+  .showcase__caption,
+  .btn,
+  .frog-fab {
+    transition: none;
+  }
+
+  .frog-fab__img {
+    animation: none;
+  }
+}

@@ -1,6 +1,39 @@
 # ShiroMarketing
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.2.
+Marketing landing page for **Shiro** — a new-age SMS experience for India. Built
+with Angular 20 (standalone, zoneless) from the
+[Figma design](https://www.figma.com/design/Vu5L9JxFwgV8Lcng0bcg8Q/Superflow-~-Marketing?node-id=6768-675).
+
+## The landing page
+
+A responsive single page (`src/app/landing/`) with:
+
+- **Green gradient-bordered hero** — the signature 212° banded green gradient
+  (`--shiro-gradient`) framing the brand pill, headline, sub-copy and feature
+  checks.
+- **Three phone feature highlights** — alternating left/right callouts
+  (Clean Design, Focus View, Auto Forwarding) beside the app screenshots.
+- **Closing call-to-action** — "Ready for the Modern SMS Experience?" + Download.
+- **Sticky frog mascot** — `position: fixed` bottom-right, clickable (smooth
+  scrolls to the download CTA), and hidden on screens ≤ 768px.
+
+Design tokens (colours, the gradient, fonts) live as CSS variables in
+`src/styles.scss`; the full landing styles are namespaced under `.shiro-landing`
+there. Static copy/assets are centralised in
+`src/app/landing/landing.constants.ts`.
+
+### Assets (`public/`, served at the web root)
+
+| File | Purpose |
+| --- | --- |
+| `frog.png` | Frog mascot (exported from Figma) — brand mark + sticky FAB |
+| `phone-inbox.jpg` | "Clean Design" inbox mockup |
+| `phone-focus.jpg` | "Focus View" single-message mockup |
+| `phone-forwarding.jpg` | "Auto Forwarding" mockup |
+
+Fonts: **Times New Roman** (hero/CTA serif), **Playfair Display** (feature
+titles) and **Inter** (body) — the latter two loaded via Google Fonts in
+`src/index.html`.
 
 ## Development server
 

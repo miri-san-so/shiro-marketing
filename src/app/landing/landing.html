@@ -1,0 +1,101 @@
+<div class="shiro-landing">
+  <!-- Fixed green gradient frame; the white panel inside is the scroll area. -->
+  <div class="shiro-frame">
+    <main class="shiro-scroll" #scroller>
+      <!-- ============================ Hero ============================ -->
+      <header class="hero">
+        <nav class="hero__nav" aria-label="Primary">
+          <a class="brand" href="#" aria-label="Shiro home">
+            <span class="brand__mark">
+              <img [src]="assets.frog" alt="" aria-hidden="true" />
+            </span>
+            <span class="brand__name">{{ brandName }}</span>
+          </a>
+          <button type="button" class="btn btn--primary" (click)="scrollToDownload()">
+            {{ downloadLabel }}
+          </button>
+        </nav>
+
+        <div class="hero__content">
+          <h1 class="hero__title">{{ hero.headline }}</h1>
+          <p class="hero__subtitle">{{ hero.subheadline }}</p>
+          <ul class="checks">
+            @for (check of hero.checks; track check) {
+              <li class="checks__item">
+                <span class="checks__badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.33333 8L6.66667 11.3333L13.3333 4.66667" stroke="white"
+                      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+                <span class="checks__label">{{ check }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </header>
+
+      <!-- ===================== Showcase (pinned) ===================== -->
+      <section class="showcase" [style.--steps]="features.length" aria-label="Features">
+        <div class="showcase__sticky">
+          @for (feature of features; track feature.title; let i = $index) {
+            <article class="showcase__panel"
+              [class.is-active]="active() === i"
+              [class.showcase__panel--right]="feature.mediaSide === 'right'">
+              <div class="showcase__media">
+                <img class="showcase__phone" [src]="feature.image" [alt]="feature.imageAlt"
+                  width="375" height="812" loading="lazy" decoding="async" />
+              </div>
+              <div class="showcase__caption">
+                <span class="showcase__icon" aria-hidden="true">
+                  @if (feature.icon === 'eye') {
+                    <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M18.3333 22C18.3333 22.9725 18.7196 23.9051 19.4073 24.5927C20.0949 25.2804 21.0275 25.6667 22 25.6667C22.9725 25.6667 23.9051 25.2804 24.5927 24.5927C25.2804 23.9051 25.6667 22.9725 25.6667 22C25.6667 21.0275 25.2804 20.0949 24.5927 19.4073C23.9051 18.7196 22.9725 18.3333 22 18.3333C21.0275 18.3333 20.0949 18.7196 19.4073 19.4073C18.7196 20.0949 18.3333 21.0275 18.3333 22Z"
+                        stroke="var(--shiro-green-icon)" stroke-width="3.66667" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                      <path
+                        d="M38.5 22C34.1 29.3333 28.6 33 22 33C15.4 33 9.9 29.3333 5.5 22C9.9 14.6667 15.4 11 22 11C28.6 11 34.1 14.6667 38.5 22Z"
+                        stroke="var(--shiro-green-icon)" stroke-width="3.66667" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  } @else {
+                    <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M30.2867 12.8333H7.33333L14.6667 22L7.33333 31.1667H30.2867C30.5613 31.1665 30.8324 31.1046 31.0799 30.9856C31.3274 30.8666 31.545 30.6936 31.7167 30.4792L38.5 22L31.7167 13.5208C31.545 13.3064 31.3274 13.1334 31.0799 13.0144C30.8324 12.8954 30.5613 12.8335 30.2867 12.8333Z"
+                        stroke="var(--shiro-green-icon)" stroke-width="3.66667" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    </svg>
+                  }
+                </span>
+                <h2 class="showcase__title">{{ feature.title }}</h2>
+                <p class="showcase__desc">{{ feature.description }}</p>
+              </div>
+            </article>
+          }
+        </div>
+
+        <!-- Scroll-length markers (one per step) observed to set the active panel. -->
+        <div class="showcase__markers" aria-hidden="true">
+          @for (feature of features; track feature.title; let i = $index) {
+            <div class="showcase__marker" #marker [attr.data-index]="i"></div>
+          }
+        </div>
+      </section>
+
+      <!-- ============================ CTA ============================= -->
+      <section class="cta" [id]="ctaSectionId" aria-label="Get Shiro">
+        <h2 class="cta__title">{{ cta.heading }}</h2>
+        <button type="button" class="btn btn--primary btn--lg" (click)="onDownload()">
+          {{ downloadLabel }}
+        </button>
+        <a class="cta__privacy" href="#">{{ cta.privacyLabel }}</a>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===================== Decorative frog mascot ===================== -->
+  <div class="frog-fab" aria-hidden="true">
+    <img class="frog-fab__img" [src]="assets.frogFab" alt="" />
+  </div>
+</div>
