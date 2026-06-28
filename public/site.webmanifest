@@ -1,0 +1,16 @@
+{
+  "name": "Shiro — New Age SMS Experience for India",
+  "short_name": "Shiro",
+  "description": "Shiro helps you find the right message quicker — a new age SMS experience for India with SMS forwarding, fast search and bulk clean up.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#005f06",
+  "lang": "en",
+  "icons": [
+    { "src": "favicon.svg", "type": "image/svg+xml", "sizes": "any", "purpose": "any" },
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" }
+  ]
+}
