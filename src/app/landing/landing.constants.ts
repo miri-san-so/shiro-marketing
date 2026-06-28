@@ -24,7 +24,7 @@ export const ASSET_PATHS = {
 
 /** Hero headline, supporting line and feature-check labels. */
 export const HERO_CONTENT = {
-  headline: 'New Age SMS Experience for India',
+  headline: 'New Age SMS Experience for Android',
   subheadline: 'Shiro Helps you find the right message quicker',
   checks: ['SMS Forwarding', 'Fast Search', 'Bulk Clean up'] as readonly string[],
 } as const;

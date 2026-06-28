@@ -1,7 +1,7 @@
 {
-  "name": "Shiro — New Age SMS Experience for India",
+  "name": "Shiro — New Age SMS Experience for Android",
   "short_name": "Shiro",
-  "description": "Shiro helps you find the right message quicker — a new age SMS experience for India with SMS forwarding, fast search and bulk clean up.",
+  "description": "Shiro helps you find the right message quicker — a new age SMS experience for Android with SMS forwarding, fast search and bulk clean up.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -1,6 +1,6 @@
 # ShiroMarketing
 
-Marketing landing page for **Shiro** — a new-age SMS experience for India. Built
+Marketing landing page for **Shiro** — a new-age SMS experience for Android. Built
 with Angular 20 (standalone, zoneless) from the
 [Figma design](https://www.figma.com/design/Vu5L9JxFwgV8Lcng0bcg8Q/Superflow-~-Marketing?node-id=6768-675).
 
