@@ -517,3 +517,136 @@ body {
     animation: none;
   }
 }
+
+/* =========================================================================
+   Privacy policy page
+   Reuses the shared gradient frame (.shiro-frame / .shiro-scroll) and brand
+   tokens; only the readable article column is styled here.
+   ========================================================================= */
+.shiro-privacy {
+  :focus-visible {
+    outline: 3px solid var(--shiro-green);
+    outline-offset: 3px;
+  }
+}
+
+.policy {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 88px) clamp(20px, 5vw, 56px) clamp(64px, 9vw, 120px);
+  color: var(--shiro-ink);
+}
+
+.policy__head {
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+
+.policy__back {
+  display: inline-block;
+  margin-bottom: clamp(20px, 3vw, 32px);
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  letter-spacing: -0.03em;
+  color: var(--shiro-green-icon);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.policy__back:hover {
+  opacity: 0.7;
+}
+
+.policy__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--shiro-ink);
+}
+
+.policy__meta {
+  margin: 0 0 clamp(20px, 3vw, 28px);
+  font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+  line-height: 1.7;
+  color: var(--shiro-muted);
+}
+
+.policy__meta code {
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--shiro-logo-pill);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+.policy__lead {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: var(--shiro-ink);
+}
+
+.policy__section {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.policy__heading {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  letter-spacing: -0.04em;
+  color: var(--shiro-ink);
+}
+
+.policy__text,
+.policy__item {
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  color: var(--shiro-ink);
+  opacity: 0.85;
+}
+
+.policy__text {
+  margin: 0 0 14px;
+}
+
+.policy__text:last-child {
+  margin-bottom: 0;
+}
+
+.policy__list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.policy__item {
+  margin: 10px 0;
+}
+
+.policy__item strong {
+  opacity: 1;
+  color: var(--shiro-ink);
+}
+
+.policy a {
+  color: var(--shiro-green-icon);
+  text-underline-offset: 3px;
+}
+
+.policy__footer {
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-top: clamp(20px, 3vw, 28px);
+  border-top: 1px solid var(--shiro-logo-border);
+  font-size: clamp(0.8rem, 1.1vw, 0.9rem);
+  color: var(--shiro-muted);
+}
+
+.policy__footer code {
+  font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}

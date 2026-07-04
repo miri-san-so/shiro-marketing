@@ -9,6 +9,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 import {
   ASSET_PATHS,
@@ -34,6 +35,7 @@ const STEP_INDEX_ATTRIBUTE = 'data-index';
  */
 @Component({
   selector: 'app-landing',
+  imports: [RouterLink],
   templateUrl: './landing.html',
 })
 export class Landing implements OnDestroy {

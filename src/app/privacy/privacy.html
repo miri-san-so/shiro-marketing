@@ -1,0 +1,57 @@
+<div class="shiro-privacy">
+  <!-- Fixed green gradient frame; the white panel inside is the scroll area. -->
+  <div class="shiro-frame">
+    <main class="shiro-scroll">
+      <article class="policy">
+        <!-- ============================ Header ============================ -->
+        <header class="policy__head">
+          <a class="policy__back" routerLink="/">← Back to Shiro</a>
+          <h1 class="policy__title">{{ header.title }}</h1>
+          <p class="policy__meta">
+            <strong>Last updated:</strong> {{ lastUpdated }}
+            &nbsp;·&nbsp; <strong>App:</strong> <code>{{ packageName }}</code>
+            &nbsp;·&nbsp; <strong>Contact:</strong>
+            <a [href]="contactHref">{{ contactEmail }}</a>
+          </p>
+          <p class="policy__lead">{{ header.lead }}</p>
+        </header>
+
+        <!-- ============================ Sections ========================= -->
+        @for (section of sections; track section.heading) {
+          <section class="policy__section">
+            <h2 class="policy__heading">{{ section.heading }}</h2>
+            @for (block of section.blocks; track $index) {
+              @if (block.paragraph) {
+                <p class="policy__text">{{ block.paragraph }}</p>
+              }
+              @if (block.points) {
+                <ul class="policy__list">
+                  @for (point of block.points; track $index) {
+                    <li class="policy__item">
+                      @if (point.lead) {
+                        <strong>{{ point.lead }}</strong>
+                      }{{ point.text }}
+                    </li>
+                  }
+                </ul>
+              }
+            }
+          </section>
+        }
+
+        <!-- ============================ Contact ========================== -->
+        <section class="policy__section">
+          <h2 class="policy__heading">Contact</h2>
+          <p class="policy__text">
+            Questions about this policy or the app's privacy practices:
+            <a [href]="contactHref">{{ contactEmail }}</a>
+          </p>
+        </section>
+
+        <footer class="policy__footer">
+          © 2026 {{ header.title }} · <code>{{ packageName }}</code> · On-device SMS organizer
+        </footer>
+      </article>
+    </main>
+  </div>
+</div>
