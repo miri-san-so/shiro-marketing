@@ -7,7 +7,7 @@
 import { BRAND_NAME } from '../landing/landing.constants';
 
 /** Public contact address for privacy questions. */
-export const PRIVACY_CONTACT_EMAIL: string = 'mihir@velt.dev';
+export const PRIVACY_CONTACT_EMAIL: string = 'mihirsodawalla01@gmail.com';
 
 /** Android application id the policy applies to. */
 export const PRIVACY_PACKAGE_NAME: string = 'dev.shiro';
