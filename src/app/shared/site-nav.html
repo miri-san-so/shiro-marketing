@@ -1,0 +1,17 @@
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand" routerLink="/" [attr.aria-label]="brandName + ' home'">
+    <span class="brand__mark">
+      <img [src]="brandMark" alt="" aria-hidden="true" />
+    </span>
+    <span class="brand__name">{{ brandName }}</span>
+  </a>
+  <span class="tooltip tooltip--below">
+    <a class="btn btn--primary" routerLink="/" [fragment]="downloadFragment"
+      [attr.aria-describedby]="tooltipId">
+      {{ downloadLabel }}
+    </a>
+    <span class="tooltip__bubble" role="tooltip" [id]="tooltipId">
+      {{ downloadTooltip }}
+    </span>
+  </span>
+</nav>

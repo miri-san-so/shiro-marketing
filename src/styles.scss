@@ -28,6 +28,10 @@
     #005f06 87.5%, #005f06 100%
   );
 
+  /* Layout — the gradient border thickness of the fixed frame. Global so every
+     routed page (landing, privacy, guides) gets the same visible border. */
+  --frame: 10px;
+
   /* Typography */
   --font-serif: 'Times New Roman', Times, serif;
   --font-display: 'Playfair Display', 'Times New Roman', Times, serif;
@@ -63,118 +67,145 @@ body {
 }
 
 /* =========================================================================
+   Shared UI
+   Buttons, the download tooltip and the site navigation are used by the
+   landing page AND the guides, so they live at the top level rather than
+   nested under a single page's root class.
+   ========================================================================= */
+:focus-visible {
+  outline: 3px solid var(--shiro-green);
+  outline-offset: 3px;
+}
+
+.btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+
+.btn--primary {
+  background: var(--shiro-ink-button);
+  color: #fff;
+  border-radius: 999px;
+  padding: clamp(0.7rem, 1vw, 1rem) clamp(1.15rem, 1.6vw, 1.6rem);
+  font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+  box-shadow: 0 10px 24px rgba(2, 37, 6, 0.18);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(2, 37, 6, 0.26);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+}
+
+.btn--lg {
+  padding: clamp(0.9rem, 1.3vw, 1.15rem) clamp(1.6rem, 2.4vw, 2.4rem);
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+}
+
+/* ---- Download tooltip (CSS-only, hover + keyboard focus) --------------- */
+.tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.tooltip__bubble {
+  position: absolute;
+  left: 50%;
+  z-index: 5;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: var(--shiro-ink-button);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: clamp(0.75rem, 1.1vw, 0.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: 0 10px 22px rgba(2, 37, 6, 0.24);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+/* Small diamond notch pointing back at the button. */
+.tooltip__bubble::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--shiro-ink-button);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* Placement below the trigger (navigation button). */
+.tooltip--below .tooltip__bubble {
+  top: calc(100% + 10px);
+  transform: translateX(-50%) translateY(-4px);
+}
+
+.tooltip--below .tooltip__bubble::after {
+  top: -4px;
+}
+
+/* Placement above the trigger (closing call-to-action button). */
+.tooltip--above .tooltip__bubble {
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%) translateY(4px);
+}
+
+.tooltip--above .tooltip__bubble::after {
+  bottom: -4px;
+}
+
+.tooltip:hover .tooltip__bubble,
+.tooltip:focus-within .tooltip__bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---- Site navigation (brand + download), shared by the inner pages ----- */
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* Matches the hero's 40px inset at desktop, tightening on small screens. */
+  padding: clamp(20px, 3vw, 40px) clamp(20px, 4vw, 40px) 0;
+}
+
+/* The component host wrapping the nav; block so it stacks above the content. */
+app-site-nav {
+  display: block;
+}
+
+/* The nav already supplies the top inset, so the article column below it does
+   not need its own full-height top padding. */
+app-site-nav + .blog,
+app-site-nav + .post {
+  padding-top: clamp(24px, 4vw, 48px);
+}
+
+/* =========================================================================
    Landing page
    ========================================================================= */
 .shiro-landing {
   --page-pad: clamp(16px, 5vw, 80px);
-  --frame: 10px;
   --stage-h: calc(100dvh - 2 * var(--frame));
-
-  .btn {
-    appearance: none;
-    border: 0;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-serif);
-    line-height: 1;
-    letter-spacing: -0.06em;
-    text-decoration: none;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
-  }
-
-  .btn--primary {
-    background: var(--shiro-ink-button);
-    color: #fff;
-    border-radius: 999px;
-    padding: clamp(0.7rem, 1vw, 1rem) clamp(1.15rem, 1.6vw, 1.6rem);
-    font-size: clamp(1.05rem, 1.7vw, 1.5rem);
-    box-shadow: 0 10px 24px rgba(2, 37, 6, 0.18);
-  }
-
-  .btn--primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 16px 30px rgba(2, 37, 6, 0.26);
-  }
-
-  .btn--primary:active {
-    transform: translateY(0);
-  }
-
-  .btn--lg {
-    padding: clamp(0.9rem, 1.3vw, 1.15rem) clamp(1.6rem, 2.4vw, 2.4rem);
-    font-size: clamp(1.15rem, 2vw, 1.6rem);
-  }
-
-  /* ---- Download tooltip (CSS-only, hover + keyboard focus) ------------- */
-  .tooltip {
-    position: relative;
-    display: inline-flex;
-  }
-
-  .tooltip__bubble {
-    position: absolute;
-    left: 50%;
-    z-index: 5;
-    padding: 0.5rem 0.9rem;
-    border-radius: 999px;
-    background: var(--shiro-ink-button);
-    color: #fff;
-    font-family: var(--font-sans);
-    font-size: clamp(0.75rem, 1.1vw, 0.9rem);
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-    box-shadow: 0 10px 22px rgba(2, 37, 6, 0.24);
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
-  }
-
-  /* Small diamond notch pointing back at the button. */
-  .tooltip__bubble::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    width: 9px;
-    height: 9px;
-    background: var(--shiro-ink-button);
-    transform: translateX(-50%) rotate(45deg);
-  }
-
-  /* Placement below the trigger (navigation button). */
-  .tooltip--below .tooltip__bubble {
-    top: calc(100% + 10px);
-    transform: translateX(-50%) translateY(-4px);
-  }
-
-  .tooltip--below .tooltip__bubble::after {
-    top: -4px;
-  }
-
-  /* Placement above the trigger (closing call-to-action button). */
-  .tooltip--above .tooltip__bubble {
-    bottom: calc(100% + 12px);
-    transform: translateX(-50%) translateY(4px);
-  }
-
-  .tooltip--above .tooltip__bubble::after {
-    bottom: -4px;
-  }
-
-  .tooltip:hover .tooltip__bubble,
-  .tooltip:focus-within .tooltip__bubble {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--shiro-green);
-    outline-offset: 3px;
-  }
 }
 
 /* ---- Fixed gradient frame + scrolling white interior ------------------ */
@@ -464,6 +495,18 @@ body {
   max-width: 11em;
 }
 
+/* Footer links sit on one line: "Guides · Privacy Policy". */
+.cta__links {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cta__links-dot {
+  color: var(--shiro-muted);
+}
+
 .cta__privacy {
   font-size: clamp(0.95rem, 1.4vw, 1.1rem);
   color: var(--shiro-muted);
@@ -588,13 +631,6 @@ body {
    Reuses the shared gradient frame (.shiro-frame / .shiro-scroll) and brand
    tokens; only the readable article column is styled here.
    ========================================================================= */
-.shiro-privacy {
-  :focus-visible {
-    outline: 3px solid var(--shiro-green);
-    outline-offset: 3px;
-  }
-}
-
 .policy {
   max-width: 760px;
   margin: 0 auto;
@@ -714,4 +750,367 @@ body {
 .policy__footer code {
   font-family: 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
   font-size: 0.9em;
+}
+
+/* =========================================================================
+   Blog index page
+   Reuses the shared gradient frame (.shiro-frame / .shiro-scroll) and brand
+   tokens; only the readable list column is styled here.
+   ========================================================================= */
+.blog {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 88px) clamp(20px, 5vw, 56px) clamp(64px, 9vw, 120px);
+  color: var(--shiro-ink);
+}
+
+.blog__head {
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+
+.blog__back {
+  display: inline-block;
+  margin-bottom: clamp(20px, 3vw, 32px);
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  letter-spacing: -0.03em;
+  color: var(--shiro-green-icon);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.blog__back:hover {
+  opacity: 0.7;
+}
+
+.blog__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--shiro-ink);
+}
+
+.blog__lead {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: var(--shiro-ink);
+}
+
+.blog__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(14px, 2vw, 20px);
+}
+
+/* Two equal columns once there's room for a real grid. */
+@media (min-width: 720px) {
+  .blog__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  text-decoration: none;
+  color: var(--shiro-ink);
+  background: #fff;
+  border: 1px solid var(--shiro-logo-border);
+  border-radius: clamp(16px, 2vw, 22px);
+  padding: clamp(20px, 3vw, 28px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.blog-card:hover,
+.blog-card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(2, 37, 6, 0.14);
+  border-color: var(--shiro-green);
+}
+
+.blog-card__meta {
+  font-size: clamp(0.78rem, 1vw, 0.85rem);
+  letter-spacing: 0;
+  color: var(--shiro-muted);
+}
+
+.blog-card__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.blog-card__excerpt {
+  margin: 0;
+  flex: 1;
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+.blog-card__cta {
+  margin-top: auto;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  color: var(--shiro-green-icon);
+}
+
+.blog__footer {
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-top: clamp(20px, 3vw, 28px);
+  border-top: 1px solid var(--shiro-logo-border);
+  font-size: clamp(0.8rem, 1.1vw, 0.9rem);
+  color: var(--shiro-muted);
+}
+
+/* =========================================================================
+   Blog article page
+   Reuses the shared gradient frame (.shiro-frame / .shiro-scroll) and brand
+   tokens; only the readable article column is styled here.
+   ========================================================================= */
+.post {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 88px) clamp(20px, 5vw, 56px) clamp(64px, 9vw, 120px);
+  color: var(--shiro-ink);
+}
+
+.post__head {
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+
+.post__back {
+  display: inline-block;
+  margin-bottom: clamp(20px, 3vw, 32px);
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  letter-spacing: -0.03em;
+  color: var(--shiro-green-icon);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.post__back:hover {
+  opacity: 0.7;
+}
+
+.post__title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--shiro-ink);
+}
+
+.post__meta {
+  margin: 0 0 clamp(20px, 3vw, 28px);
+  font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+  line-height: 1.7;
+  color: var(--shiro-muted);
+}
+
+.post__lead {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+  color: var(--shiro-ink);
+}
+
+.post__section {
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.post__heading {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  letter-spacing: -0.04em;
+  color: var(--shiro-ink);
+}
+
+.post__text,
+.post__item {
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  color: var(--shiro-ink);
+  opacity: 0.85;
+}
+
+.post__text {
+  margin: 0 0 14px;
+}
+
+.post__text:last-child {
+  margin-bottom: 0;
+}
+
+.post__list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.post__item {
+  margin: 10px 0;
+}
+
+.post__item strong {
+  opacity: 1;
+  color: var(--shiro-ink);
+}
+
+/* Numbered walkthrough steps — the badge number comes from a CSS counter. */
+.post__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: shiro-step;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 40px);
+}
+
+.post__step {
+  position: relative;
+  padding-left: clamp(44px, 5vw, 56px);
+}
+
+.post__step::before {
+  counter-increment: shiro-step;
+  content: counter(shiro-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(30px, 3.4vw, 36px);
+  height: clamp(30px, 3.4vw, 36px);
+  border-radius: 999px;
+  background: var(--shiro-gradient);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  line-height: 1;
+}
+
+.post__step-title {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.9vw, 1.4rem);
+  letter-spacing: -0.04em;
+}
+
+.post__step-text {
+  margin: 0;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+  opacity: 0.85;
+}
+
+.post__figure {
+  margin: clamp(18px, 2.6vw, 26px) 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* A figure sitting directly in the section (not inside a step) gets a bit
+   more breathing room above it. */
+.post__section > .post__figure {
+  margin-top: clamp(28px, 4vw, 40px);
+}
+
+.post__shot {
+  width: 100%;
+  max-width: clamp(210px, 42vw, 268px);
+  height: auto;
+  display: block;
+  border-radius: clamp(14px, 1.8vw, 20px);
+  /* A neutral hairline: the in-app captures already carry their own green
+     frame, and one screenshot is a dark Android system capture. */
+  border: 1px solid rgba(3, 37, 6, 0.08);
+  box-shadow: 0 18px 40px rgba(2, 37, 6, 0.16);
+}
+
+.post__caption {
+  margin: 0;
+  max-width: 46ch;
+  text-align: center;
+  font-size: clamp(0.8rem, 1.15vw, 0.9rem);
+  line-height: 1.55;
+  color: var(--shiro-muted);
+}
+
+.post__note {
+  margin: clamp(18px, 2.6vw, 24px) 0 0;
+  padding: clamp(14px, 2vw, 18px) clamp(16px, 2.2vw, 20px);
+  background: rgba(126, 255, 134, 0.12);
+  border-left: 3px solid var(--shiro-green);
+  border-radius: 12px;
+  font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+  line-height: 1.65;
+  color: var(--shiro-ink);
+}
+
+.post a {
+  color: var(--shiro-green-icon);
+  text-underline-offset: 3px;
+}
+
+.post__footer {
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-top: clamp(20px, 3vw, 28px);
+  border-top: 1px solid var(--shiro-logo-border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--shiro-muted);
+}
+
+.post__next {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  letter-spacing: -0.04em;
+  color: var(--shiro-green-icon);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.post__next:hover {
+  opacity: 0.7;
+}
+
+.post__footer-note {
+  margin: 0;
+  font-size: clamp(0.8rem, 1.1vw, 0.9rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog__back,
+  .blog-card,
+  .post__back,
+  .post__next {
+    transition: none;
+  }
 }

@@ -25,6 +25,15 @@ export const PRIVACY_HEADER = {
     `shares nothing with anyone.`,
 } as const;
 
+/** Title and description used for the privacy page in the browser and search. */
+export const PRIVACY_METADATA = {
+  title: `Privacy Policy — ${BRAND_NAME}`,
+  description:
+    `${BRAND_NAME} is an on-device SMS organizer with no internet permission: ` +
+    `nothing is collected, transmitted or shared. Read the full policy.`,
+  path: '/privacy',
+} as const;
+
 /** A list item with an optional bold lead-in term. */
 export interface PolicyPoint {
   readonly lead?: string;

@@ -1,0 +1,34 @@
+<div class="shiro-blog">
+  <!-- Fixed green gradient frame; the white panel inside is the scroll area. -->
+  <div class="shiro-frame">
+    <main class="shiro-scroll">
+      <app-site-nav />
+
+      <div class="blog">
+        <!-- ============================ Header ============================ -->
+        <header class="blog__head">
+          <h1 class="blog__title">{{ header.title }}</h1>
+          <p class="blog__lead">{{ header.lead }}</p>
+        </header>
+
+        <!-- ============================ Guides ============================ -->
+        <ul class="blog__list">
+          @for (post of posts; track post.slug) {
+            <li class="blog__list-item">
+              <a class="blog-card" [routerLink]="[blogRoutePrefix, post.slug]">
+                <span class="blog-card__meta">
+                  {{ post.published }} · {{ post.readingTime }}
+                </span>
+                <h2 class="blog-card__title">{{ post.title }}</h2>
+                <p class="blog-card__excerpt">{{ post.excerpt }}</p>
+                <span class="blog-card__cta">Read the guide →</span>
+              </a>
+            </li>
+          }
+        </ul>
+
+        <footer class="blog__footer">{{ header.footer }}</footer>
+      </div>
+    </main>
+  </div>
+</div>

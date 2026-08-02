@@ -1,0 +1,102 @@
+<div class="shiro-post">
+  <!-- Fixed green gradient frame; the white panel inside is the scroll area. -->
+  <div class="shiro-frame">
+    <main class="shiro-scroll">
+      <app-site-nav />
+
+      @if (post(); as article) {
+        <article class="post">
+          <!-- =========================== Header =========================== -->
+          <header class="post__head">
+            <a class="post__back" [routerLink]="blogRoutePrefix">{{ backLabel }}</a>
+            <h1 class="post__title">{{ article.title }}</h1>
+            <p class="post__meta">{{ article.published }} · {{ article.readingTime }}</p>
+            <p class="post__lead">{{ article.lead }}</p>
+          </header>
+
+          <!-- ========================== Sections ========================== -->
+          @for (section of article.sections; track section.heading) {
+            <section class="post__section">
+              <h2 class="post__heading">{{ section.heading }}</h2>
+
+              @for (block of section.blocks; track $index) {
+                @if (block.paragraph) {
+                  <p class="post__text">{{ block.paragraph }}</p>
+                }
+
+                @if (block.steps) {
+                  <ol class="post__steps">
+                    @for (step of block.steps; track step.title) {
+                      <li class="post__step">
+                        <div class="post__step-body">
+                          <h3 class="post__step-title">{{ step.title }}</h3>
+                          <p class="post__step-text">{{ step.text }}</p>
+                        </div>
+                        @if (step.figure; as figure) {
+                          <figure class="post__figure">
+                            <!-- The opening screenshot is the LCP element, so it loads eagerly. -->
+                            <img class="post__shot" [src]="figure.image" [alt]="figure.alt"
+                              width="720" height="1600" decoding="async"
+                              [loading]="figure.image === leadImage() ? 'eager' : 'lazy'" />
+                            <figcaption class="post__caption">{{ figure.caption }}</figcaption>
+                          </figure>
+                        }
+                      </li>
+                    }
+                  </ol>
+                }
+
+                @if (block.points) {
+                  <ul class="post__list">
+                    @for (point of block.points; track $index) {
+                      <li class="post__item">
+                        @if (point.lead) {
+                          <strong>{{ point.lead }}</strong>
+                        }{{ point.text }}
+                      </li>
+                    }
+                  </ul>
+                }
+
+                @if (block.note) {
+                  <p class="post__note">{{ block.note }}</p>
+                }
+
+                @if (block.figure; as figure) {
+                  <figure class="post__figure">
+                    <img class="post__shot" [src]="figure.image" [alt]="figure.alt"
+                      width="720" height="1600" decoding="async"
+                      [loading]="figure.image === leadImage() ? 'eager' : 'lazy'" />
+                    <figcaption class="post__caption">{{ figure.caption }}</figcaption>
+                  </figure>
+                }
+              }
+            </section>
+          }
+
+          <!-- =========================== Footer =========================== -->
+          <footer class="post__footer">
+            @if (nextPost(); as next) {
+              <a class="post__next" [routerLink]="[blogRoutePrefix, next.slug]">
+                Next guide: {{ next.title }} →
+              </a>
+            }
+            <p class="post__footer-note">{{ footerNote }}</p>
+          </footer>
+        </article>
+      } @else {
+        <!-- Unknown slug: keep the frame and point back at the index. -->
+        <article class="post">
+          <header class="post__head">
+            <a class="post__back" [routerLink]="blogRoutePrefix">{{ backLabel }}</a>
+            <h1 class="post__title">Guide not found</h1>
+            <p class="post__lead">
+              That link does not match a published guide. Everything we have written
+              so far is listed on {{ indexTitle }}.
+            </p>
+          </header>
+        </article>
+      }
+    </main>
+  </div>
+</div>

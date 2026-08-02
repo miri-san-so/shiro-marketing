@@ -9,8 +9,10 @@ import {
   viewChildren,
 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
+import { BLOG_ROUTE_PREFIX } from '../blog/blog.constants';
+import { Seo } from '../shared/seo';
 import {
   ASSET_PATHS,
   BRAND_NAME,
@@ -21,6 +23,7 @@ import {
   DOWNLOAD_TOOLTIP_IDS,
   FEATURES,
   HERO_CONTENT,
+  LANDING_METADATA,
   type FeatureHighlight,
 } from './landing.constants';
 
@@ -65,6 +68,9 @@ export class Landing implements OnDestroy {
   /** Closing call-to-action copy. */
   protected readonly cta = CTA_CONTENT;
 
+  /** Route prefix of the guides index, linked from the call-to-action. */
+  protected readonly blogRoutePrefix: string = BLOG_ROUTE_PREFIX;
+
   /** Ordered feature highlights paired with phone mockups. */
   protected readonly features: readonly FeatureHighlight[] = FEATURES;
 
@@ -80,31 +86,58 @@ export class Landing implements OnDestroy {
   /** Document reference used for smooth, in-page scrolling. */
   private readonly documentRef: Document = inject(DOCUMENT);
 
+  /** Head-tag service used to restore the landing title after a navigation. */
+  private readonly seo: Seo = inject(Seo);
+
+  /** Current route, read for the `#download` deep link used by the guides. */
+  private readonly route: ActivatedRoute = inject(ActivatedRoute);
+
   /** Observer watching the step markers; retained so it can be disconnected. */
   private observer: IntersectionObserver | null = null;
 
   constructor() {
     try {
+      this.seo.apply(LANDING_METADATA);
       // Runs once in the browser after the first render, when the markers and
       // scroll container exist in the DOM.
-      afterNextRender((): void => this.observeSteps());
+      afterNextRender((): void => {
+        this.observeSteps();
+        this.honourDownloadFragment();
+      });
     } catch (error) {
       console.error('Shiro: unable to schedule showcase observer setup.', error);
     }
   }
 
   /**
-   * Smoothly scrolls the white panel to the closing call-to-action section.
-   * Triggered by the navigation "Download" button and the floating frog.
+   * Scrolls the white panel to the closing call-to-action section. Triggered by
+   * the navigation "Download" button and by the `#download` deep link.
+   * @param behavior Scroll behaviour; deep links jump instantly.
    * @returns void
    */
-  protected scrollToDownload(): void {
+  protected scrollToDownload(behavior: ScrollBehavior = 'smooth'): void {
     try {
       const targetSection: HTMLElement | null =
         this.documentRef?.getElementById(this.ctaSectionId) ?? null;
-      targetSection?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      targetSection?.scrollIntoView({ behavior, block: 'center' });
     } catch (error) {
       console.error('Shiro: unable to scroll to the download section.', error);
+    }
+  }
+
+  /**
+   * Jumps straight to the download section when the landing page was opened
+   * with the `#download` fragment — the link the guides' navigation uses.
+   * @returns void
+   */
+  private honourDownloadFragment(): void {
+    try {
+      const fragment: string | null = this.route?.snapshot?.fragment ?? null;
+      if (fragment === this.ctaSectionId) {
+        this.scrollToDownload('auto');
+      }
+    } catch (error) {
+      console.error('Shiro: unable to handle the download deep link.', error);
     }
   }
 

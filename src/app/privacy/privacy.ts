@@ -1,10 +1,12 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
+import { Seo } from '../shared/seo';
 import {
   PRIVACY_CONTACT_EMAIL,
   PRIVACY_HEADER,
   PRIVACY_LAST_UPDATED,
+  PRIVACY_METADATA,
   PRIVACY_PACKAGE_NAME,
   PRIVACY_SECTIONS,
   type PolicySection,
@@ -39,4 +41,15 @@ export class Privacy {
 
   /** `mailto:` href for the contact address. */
   protected readonly contactHref: string = `mailto:${PRIVACY_CONTACT_EMAIL}`;
+
+  /** Head-tag service used to title and describe the page. */
+  private readonly seo: Seo = inject(Seo);
+
+  constructor() {
+    try {
+      this.seo.apply(PRIVACY_METADATA);
+    } catch (error) {
+      console.error('Shiro: unable to apply the privacy page metadata.', error);
+    }
+  }
 }

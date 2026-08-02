@@ -42,6 +42,16 @@ export const HERO_CONTENT = {
 export const CTA_CONTENT = {
   heading: 'Ready for the Modern SMS Experience?',
   privacyLabel: 'Privacy Policy',
+  guidesLabel: 'Guides',
+} as const;
+
+/** Title and description restored on the landing page after a navigation. */
+export const LANDING_METADATA = {
+  title: `${BRAND_NAME} — New Age SMS Experience for Android`,
+  description:
+    `${BRAND_NAME} helps you find the right message quicker — a new age SMS ` +
+    `experience for Android with SMS forwarding, fast search and bulk clean up.`,
+  path: '/',
 } as const;
 
 /** Available feature icons (inline tabler SVGs rendered in the template). */

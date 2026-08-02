@@ -101,7 +101,11 @@
             {{ downloadTooltip }}
           </span>
         </span>
-        <a class="cta__privacy" routerLink="/privacy">{{ cta.privacyLabel }}</a>
+        <p class="cta__links">
+          <a class="cta__privacy" [routerLink]="blogRoutePrefix">{{ cta.guidesLabel }}</a>
+          <span class="cta__links-dot" aria-hidden="true">·</span>
+          <a class="cta__privacy" routerLink="/privacy">{{ cta.privacyLabel }}</a>
+        </p>
       </section>
     </main>
   </div>
