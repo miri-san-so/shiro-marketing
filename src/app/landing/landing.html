@@ -11,9 +11,15 @@
             </span>
             <span class="brand__name">{{ brandName }}</span>
           </a>
-          <button type="button" class="btn btn--primary" (click)="scrollToDownload()">
-            {{ downloadLabel }}
-          </button>
+          <span class="tooltip tooltip--below">
+            <button type="button" class="btn btn--primary" (click)="scrollToDownload()"
+              [attr.aria-describedby]="downloadTooltipIds.nav">
+              {{ downloadLabel }}
+            </button>
+            <span class="tooltip__bubble" role="tooltip" [id]="downloadTooltipIds.nav">
+              {{ downloadTooltip }}
+            </span>
+          </span>
         </nav>
 
         <div class="hero__content">
@@ -86,9 +92,15 @@
       <!-- ============================ CTA ============================= -->
       <section class="cta" [id]="ctaSectionId" aria-label="Get Shiro">
         <h2 class="cta__title">{{ cta.heading }}</h2>
-        <button type="button" class="btn btn--primary btn--lg" (click)="onDownload()">
-          {{ downloadLabel }}
-        </button>
+        <span class="tooltip tooltip--above">
+          <button type="button" class="btn btn--primary btn--lg" (click)="onDownload()"
+            [attr.aria-describedby]="downloadTooltipIds.cta">
+            {{ downloadLabel }}
+          </button>
+          <span class="tooltip__bubble" role="tooltip" [id]="downloadTooltipIds.cta">
+            {{ downloadTooltip }}
+          </span>
+        </span>
         <a class="cta__privacy" routerLink="/privacy">{{ cta.privacyLabel }}</a>
       </section>
     </main>

@@ -17,6 +17,8 @@ import {
   CTA_CONTENT,
   CTA_SECTION_ID,
   DOWNLOAD_LABEL,
+  DOWNLOAD_TOOLTIP,
+  DOWNLOAD_TOOLTIP_IDS,
   FEATURES,
   HERO_CONTENT,
   type FeatureHighlight,
@@ -44,6 +46,12 @@ export class Landing implements OnDestroy {
 
   /** Shared label for the download buttons. */
   protected readonly downloadLabel: string = DOWNLOAD_LABEL;
+
+  /** Tooltip copy revealed when a download button is hovered or focused. */
+  protected readonly downloadTooltip: string = DOWNLOAD_TOOLTIP;
+
+  /** DOM ids linking each download button to its tooltip. */
+  protected readonly downloadTooltipIds = DOWNLOAD_TOOLTIP_IDS;
 
   /** DOM id of the closing call-to-action (the smooth-scroll target). */
   protected readonly ctaSectionId: string = CTA_SECTION_ID;

@@ -14,6 +14,8 @@ A responsive single page (`src/app/landing/`) with:
 - **Three phone feature highlights** — alternating left/right callouts
   (Clean Design, Focus View, Auto Forwarding) beside the app screenshots.
 - **Closing call-to-action** — "Ready for the Modern SMS Experience?" + Download.
+- **Download tooltips** — both Download buttons reveal a "Launching in 3 days"
+  bubble on hover or keyboard focus (CSS-only, copy in `landing.constants.ts`).
 - **Sticky frog mascot** — `position: fixed` bottom-right, clickable (smooth
   scrolls to the download CTA), and hidden on screens ≤ 768px.
 

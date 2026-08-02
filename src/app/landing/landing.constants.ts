@@ -10,6 +10,15 @@ export const BRAND_NAME: string = 'Shiro';
 /** Shared label used by the navigation and closing call-to-action buttons. */
 export const DOWNLOAD_LABEL: string = 'Download';
 
+/** Hover / focus tooltip shown on the download buttons before launch. */
+export const DOWNLOAD_TOOLTIP: string = 'Launching in 3 days';
+
+/** DOM ids of the download tooltips, referenced via `aria-describedby`. */
+export const DOWNLOAD_TOOLTIP_IDS = {
+  nav: 'download-tooltip-nav',
+  cta: 'download-tooltip-cta',
+} as const;
+
 /** DOM id of the closing call-to-action section (the smooth-scroll target). */
 export const CTA_SECTION_ID: string = 'download';
 
